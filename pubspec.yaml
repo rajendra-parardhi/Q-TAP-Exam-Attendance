@@ -1,0 +1,46 @@
+name: qtap_attandance
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  http: ^1.2.1
+  get_it: ^7.6.7
+  flutter_dotenv: ^5.1.0
+  intl: ^0.18.1
+  nfc_manager: ^4.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1
+
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  adaptive_icon_background: "#ffffff"   # Change to brand color if needed
+  adaptive_icon_foreground: assets/icon/app_icon.png
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - .env
+    - assets/MU_logo.png
+    - assets/Q-Tap.png
+    - assets/Q.tap.jpeg
+    - assets/Q-Tap-1.png
+    - assets/Q-Tap-2.png
+    - assets/icon/app_icon.png
