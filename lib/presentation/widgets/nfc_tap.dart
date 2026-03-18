@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qtap_attandance/core/constants/app_colors.dart';
 import 'package:qtap_attandance/core/di/injection_container.dart';
+import 'package:qtap_attandance/core/utils/app_logger.dart';
 import 'package:qtap_attandance/data/datasources/nfc_local_datasources.dart';
 import 'package:qtap_attandance/presentation/bloc/auth/auth_bloc.dart';
 import 'package:qtap_attandance/presentation/bloc/auth/auth_event.dart';
 import 'package:qtap_attandance/presentation/bloc/auth/auth_state.dart';
 import 'package:qtap_attandance/presentation/screens/auth_success_screen.dart';
+
 
 class NfcTapWidget extends StatefulWidget {
   const NfcTapWidget({super.key});
@@ -32,10 +34,12 @@ class _NfcTapWidgetState extends State<NfcTapWidget> {
   }
 
   Future<void> _startContinuousScan() async {
+    appLog("SCAN STARTED ", "INVIGILATOR SCREEN");
     await _nfcSource.startContinuousScan(
       onTagDetected: (tagId) {
         if (!mounted) return;
 
+        // _nfcSource.stopScan();
         setState(() {
           _isAuthenticating = true;
         });
@@ -52,7 +56,7 @@ class _NfcTapWidgetState extends State<NfcTapWidget> {
 
   @override
   void dispose() {
-    _nfcSource.stopScan();
+    //_nfcSource.stopScan();
     super.dispose();
   }
 
@@ -73,6 +77,7 @@ class _NfcTapWidgetState extends State<NfcTapWidget> {
         }
 
         else if (state is AuthFailure) {
+        // _startContinuousScan();
 
           setState(() {
             _isAuthenticating = false;

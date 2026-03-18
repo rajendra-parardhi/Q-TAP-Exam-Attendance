@@ -5,6 +5,7 @@ import 'package:qtap_attandance/domain/entities/student.dart';
 import 'package:qtap_attandance/presentation/widgets/student_avatar.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/di/injection_container.dart';
+import '../../core/utils/app_logger.dart';
 import '../../data/datasources/nfc_local_datasources.dart';
 
 class AttendanceSuccessScreen extends StatefulWidget {
@@ -24,9 +25,10 @@ class _AttendanceSuccessScreenState extends State<AttendanceSuccessScreen> {
   void initState() {
     super.initState();
 
-    // Stop NFC session immediately
+
     final nfcSource = sl<NfcLocalDataSource>();
     nfcSource.stopScan();
+    appLog("SCAN STOPPED ", "AttendanceSuccessScreen");
 
     _timer = Timer(const Duration(seconds: 3), () {
       if (mounted) {

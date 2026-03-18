@@ -5,6 +5,7 @@ import 'package:qtap_attandance/presentation/bloc/attandance_bloc.dart';
 import 'package:qtap_attandance/presentation/bloc/attandance_event.dart';
 import 'package:qtap_attandance/presentation/widgets/attandance_listner.dart';
 import '../../core/di/injection_container.dart';
+import '../../core/utils/app_logger.dart';
 import '../../data/datasources/nfc_local_datasources.dart';
 import '../screens/attandance_home_screen.dart';
 class AttendanceHomeScreen extends StatefulWidget {
@@ -51,6 +52,7 @@ class _AttendanceHomeScreenState
   }
 
   Future<void> _startNfc() async {
+    appLog("SCAN STARTED ", "Attendance Home Screen");
     await _nfcSource.startContinuousScan(
       onTagDetected: (tagId) {
         if (!mounted) return;
@@ -79,7 +81,7 @@ class _AttendanceHomeScreenState
 
   @override
   void dispose() {
-    _nfcSource.stopScan();
+    // _nfcSource.stopScan();
     super.dispose();
   }
 
@@ -100,6 +102,7 @@ class _AttendanceHomeScreenState
         invigilator: widget.invigilator,
         onTapCard: () {},
         onManualSubmit: _onManualSubmit,
+        onReturnFromReview: _startNfc,
       ),
     );
   }

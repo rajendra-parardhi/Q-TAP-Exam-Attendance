@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/di/injection_container.dart';
+import '../../core/utils/app_logger.dart';
 import '../../data/datasources/nfc_local_datasources.dart';
 
 class InvalidCardScreen extends StatefulWidget {
@@ -30,6 +31,7 @@ class _InvalidCardScreenState extends State<InvalidCardScreen> {
   void _startAutoClose() {
     final nfcSource = sl<NfcLocalDataSource>();
     nfcSource.stopScan();
+    appLog("SCAN STOPPED ", "InvalidStudentScreen");
     _timer = Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pop(context);

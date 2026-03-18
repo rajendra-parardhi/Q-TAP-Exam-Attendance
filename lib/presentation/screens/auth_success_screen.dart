@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:qtap_attandance/domain/entities/invigilator.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/di/injection_container.dart';
+import '../../core/utils/app_logger.dart';
+import '../../data/datasources/nfc_local_datasources.dart';
 import '../widgets/app_card_shell.dart';
 import '../widgets/brand_header.dart';
 import '../widgets/success_card.dart';
@@ -15,6 +18,9 @@ class AuthSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final nfcSource = sl<NfcLocalDataSource>();
+    nfcSource.stopScan();
+    appLog("SCAN STOPPED ", "AuthSuccessScreen");
     final mediaQuery = MediaQuery.of(context);
     final screenHeight =
         mediaQuery.size.height - mediaQuery.padding.top;

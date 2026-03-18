@@ -9,6 +9,7 @@ import 'package:qtap_attandance/presentation/widgets/student_avatar.dart';
 import 'package:qtap_attandance/services/database_service.dart';
 
 import '../../core/di/injection_container.dart';
+import '../../core/utils/app_logger.dart';
 import '../../data/datasources/nfc_local_datasources.dart';
 
 class ReviewListScreen extends StatefulWidget {
@@ -45,9 +46,14 @@ class _ReviewListScreenState extends State<ReviewListScreen> {
     super.initState();
     final nfcSource = sl<NfcLocalDataSource>();
     nfcSource.stopScan();
+    appLog("SCAN STOPPED ", "Review List");
     fetchAttendance();
   }
+  @override
+  void dispose(){
+    super.dispose();
 
+  }
   Future<void> fetchAttendance() async {
     try {
 

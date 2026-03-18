@@ -15,6 +15,7 @@ class AttendanceHomeView extends StatefulWidget {
   final VoidCallback onTapCard;
   final Function(String) onManualSubmit;
   final int avgTime;
+  final VoidCallback onReturnFromReview;
 
   const AttendanceHomeView({
     super.key,
@@ -22,6 +23,7 @@ class AttendanceHomeView extends StatefulWidget {
     required this.onManualSubmit,
     required this.invigilator,
     required this.avgTime,
+    required this.onReturnFromReview,
   });
 
   @override
@@ -276,20 +278,20 @@ class AttendanceHomeView extends StatefulWidget {
                       Expanded(
                         flex: 1,
                         child: ElevatedButton.icon(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  ReviewListScreen(
-                                    hallId: widget
-                                        .invigilator.hallId,
-                                    hallName: widget
-                                        .invigilator.hallName,
-                                    invigilator:
-                                    widget.invigilator,
-                                  ),
-                            ),
-                          ),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ReviewListScreen(
+                                  hallId: widget.invigilator.hallId,
+                                  hallName: widget.invigilator.hallName,
+                                  invigilator: widget.invigilator,
+                                ),
+                              ),
+                            ).then((_) {
+                              widget.onReturnFromReview(); // restart NFC
+                            });
+                          },
                           icon: const Icon(
                             Icons.assignment_outlined,
                             size: 16,

@@ -30,6 +30,11 @@ class NfcLocalDataSource {
       pollingOptions: {NfcPollingOption.iso14443},
       onDiscovered: (NfcTag tag) async {
         try {
+          // final trace = StackTrace.current.toString().split("\n")[1];
+          // final filePath = trace.substring(trace.indexOf('(') + 1, trace.indexOf(')'));
+          // final fileName = filePath.split('/').last;
+          //
+          // print('[DEBUG][$fileName]');
           final nfcA = NfcAAndroid.from(tag);
 
           if (nfcA == null) return;
@@ -41,9 +46,9 @@ class NfcLocalDataSource {
               e.toRadixString(16).padLeft(2, '0'))
               .join();
 
-          if (_shouldProcess(hexUid)) {
+          // if (_shouldProcess(hexUid)) {
             onTagDetected(hexUid);
-          }
+          // }
 
         } catch (e) {
           onError(e.toString());
