@@ -56,7 +56,7 @@ class _NfcTapWidgetState extends State<NfcTapWidget> {
 
   @override
   void dispose() {
-    //_nfcSource.stopScan();
+    _nfcSource.stopScan();
     super.dispose();
   }
 

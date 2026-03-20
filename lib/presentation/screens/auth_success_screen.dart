@@ -18,8 +18,8 @@ class AuthSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nfcSource = sl<NfcLocalDataSource>();
-    nfcSource.stopScan();
+    // final nfcSource = sl<NfcLocalDataSource>();
+    // nfcSource.stopScan();
     appLog("SCAN STOPPED ", "AuthSuccessScreen");
     final mediaQuery = MediaQuery.of(context);
     final screenHeight =

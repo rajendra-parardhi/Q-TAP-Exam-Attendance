@@ -10,11 +10,17 @@ class NfcLocalDataSource {
 
   static const Duration _debounceDuration = Duration(seconds: 2);
 
+  // ===================== START SCAN =====================
+
   Future<void> startContinuousScan({
     required Function(String uid) onTagDetected,
     required Function(String error) onError,
   }) async {
-    if (_isSessionActive) return;
+    // 🔥 ALWAYS reset previous session
+    // await stopScan();
+
+    // 🔥 Small delay helps NFC hardware stabilize
+    await Future.delayed(const Duration(milliseconds: 300));
 
     final availability =
     await NfcManager.instance.checkAvailability();
@@ -30,11 +36,6 @@ class NfcLocalDataSource {
       pollingOptions: {NfcPollingOption.iso14443},
       onDiscovered: (NfcTag tag) async {
         try {
-          // final trace = StackTrace.current.toString().split("\n")[1];
-          // final filePath = trace.substring(trace.indexOf('(') + 1, trace.indexOf(')'));
-          // final fileName = filePath.split('/').last;
-          //
-          // print('[DEBUG][$fileName]');
           final nfcA = NfcAAndroid.from(tag);
 
           if (nfcA == null) return;
@@ -46,16 +47,31 @@ class NfcLocalDataSource {
               e.toRadixString(16).padLeft(2, '0'))
               .join();
 
-          // if (_shouldProcess(hexUid)) {
-            onTagDetected(hexUid);
-          // }
+          // ✅ Debounce protection (VERY IMPORTANT)
+          if (!_shouldProcess(hexUid)) return;
 
+          onTagDetected(hexUid);
         } catch (e) {
           onError(e.toString());
         }
       },
     );
   }
+
+  // ===================== STOP SCAN =====================
+
+  Future<void> stopScan() async {
+    try {
+      await NfcManager.instance.stopSession();
+    } catch (_) {
+      // Ignore errors (session might already be stopped)
+    }
+
+    // 🔥 ALWAYS reset state
+    _isSessionActive = false;
+  }
+
+  // ===================== DEBOUNCE =====================
 
   bool _shouldProcess(String uid) {
     final now = DateTime.now();
@@ -69,15 +85,5 @@ class NfcLocalDataSource {
     _lastUid = uid;
     _lastScanTime = now;
     return true;
-  }
-
-  Future<void> stopScan() async {
-    if (!_isSessionActive) return;
-
-    try {
-      await NfcManager.instance.stopSession();
-    } catch (_) {}
-
-    _isSessionActive = false;
   }
 }
