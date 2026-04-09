@@ -39,7 +39,7 @@ class _AttendanceHomeScreenState
     });
   }
 
-  Map<String, dynamic> _buildRequestBody() {
+/*  Map<String, dynamic> _buildRequestBody() {
     return {
       "exam_date": widget.invigilator.date,
       "start_time": widget.invigilator.startTime,
@@ -48,6 +48,15 @@ class _AttendanceHomeScreenState
       "hall_id": widget.invigilator.hallId,
       "floor": widget.invigilator.floor,
       "invigilator_qid": widget.invigilator.invigilatorQid,
+    };
+  }*/
+
+  Map<String, dynamic> _buildRequestBody() {
+    return {
+      "invigilator_qid": widget.invigilator.invigilatorQid,
+      "exam_ids": widget.invigilator.examIds
+          .map((e) => int.tryParse(e) ?? 0)
+          .toList(),
     };
   }
 

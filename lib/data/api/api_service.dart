@@ -43,6 +43,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:qtap_attandance/domain/entities/student.dart';
 
+import '../../domain/entities/AttendanceResponse.dart';
 import '../../presentation/helper/WrongHallException.dart';
 
 class ApiService {
@@ -77,7 +78,7 @@ class ApiService {
   // ===============================
   // 🔹 STUDENT ATTENDANCE (TAG)
   // ===============================
-  Future<StudentAttendance> markStudentByTag(
+  Future<StudentAttendance> markStudentByTagOld(
     String tagId,
     Map<String, dynamic> body,
   ) async {
@@ -109,10 +110,44 @@ class ApiService {
     }
   }
 
+  Future<AttendanceResponse> markStudentByTag(
+      String tagId,
+      Map<String, dynamic> body,
+      ) async {
+    final response = await http.post(
+      Uri.parse("$baseUrl/attendance/v2/student/$tagId"),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode(body),
+    );
+
+    final data = jsonDecode(response.body);
+
+    if (response.statusCode == 200 && data["success"] == true) {
+      final attendanceResponse = AttendanceResponse.fromJson(data);
+      return attendanceResponse;
+     /* return StudentAttendance(
+        name: data["student_data"]["name"],
+        htno: data["student_data"]["htno"],
+        status: data["student_data"]["status"],
+        verificationMode: data["student_data"]["verification_mode"],
+        courseName: data["course_data"]["course_name"],
+      );*/
+    } else if (data["actual_hall_id"] != null && data["htno"] != null) {
+      throw WrongHallException(
+        message: data["error"],
+        actualHallId: data["actual_hall_id"],
+        currentHallId: data["hall_id"],
+        htno: data["htno"],
+      );
+    } else {
+      throw Exception(data["error"] ?? "Attendance failed");
+    }
+  }
+
   // ===============================
   // 🔹 STUDENT ATTENDANCE (MANUAL)
   // ===============================
-  Future<StudentAttendance> markStudentManual(
+  Future<StudentAttendance> markStudentManualOld(
     String studentId,
     Map<String, dynamic> body,
   ) async {
@@ -132,6 +167,26 @@ class ApiService {
         verificationMode: "Manual",
         courseName: data["course_data"]["course_name"],
       );
+    } else {
+      throw Exception(data["message"] ?? "Manual attendance failed");
+    }
+  }
+
+  Future<AttendanceResponse> markStudentManual(
+      String studentId,
+      Map<String, dynamic> body,
+      ) async {
+    final response = await http.post(
+      Uri.parse("$baseUrl/attendance/v2/student/manual/attendance"),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({"htno": studentId, ...body}),
+    );
+
+    final data = jsonDecode(response.body);
+
+    if (response.statusCode == 200 && data["success"] == true) {
+      final attendanceResponse = AttendanceResponse.fromJson(data);
+      return attendanceResponse;
     } else {
       throw Exception(data["message"] ?? "Manual attendance failed");
     }

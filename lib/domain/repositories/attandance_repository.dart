@@ -1,14 +1,15 @@
 
+import 'package:qtap_attandance/domain/entities/AttendanceResponse.dart';
 import 'package:qtap_attandance/domain/entities/student.dart';
 
 abstract class AttendanceRepository {
 
-  Future<StudentAttendance> markStudentByTag(
+  Future<AttendanceResponse> markStudentByTag(
       String tagId,
       Map<String, dynamic> body,
       );
 
-  Future<StudentAttendance> markStudentManual(
+  Future<AttendanceResponse> markStudentManual(
       String studentId,
       Map<String, dynamic> body,
       );

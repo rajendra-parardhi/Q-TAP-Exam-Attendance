@@ -3,6 +3,8 @@ import 'package:qtap_attandance/data/api/api_service.dart';
 import 'package:qtap_attandance/domain/entities/student.dart';
 import 'package:qtap_attandance/domain/repositories/attandance_repository.dart';
 
+import '../../domain/entities/AttendanceResponse.dart';
+
 class AttendanceRepositoryImpl implements AttendanceRepository {
 
   final ApiService apiService;
@@ -10,7 +12,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   AttendanceRepositoryImpl(this.apiService);
 
   @override
-  Future<StudentAttendance> markStudentByTag(
+  Future<AttendanceResponse> markStudentByTag(
       String tagId,
       Map<String, dynamic> body,
       ) {
@@ -18,7 +20,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }
 
   @override
-  Future<StudentAttendance> markStudentManual(
+  Future<AttendanceResponse> markStudentManual(
       String studentId,
       Map<String, dynamic> body,
       ) {

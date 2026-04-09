@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:qtap_attandance/core/constants/app_assets.dart';
-import 'package:qtap_attandance/domain/entities/student.dart';
+import 'package:qtap_attandance/domain/entities/AttendanceResponse.dart';
+import 'package:qtap_attandance/domain/entities/StudentData.dart';
 import 'package:qtap_attandance/presentation/widgets/student_avatar.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/di/injection_container.dart';
@@ -9,7 +10,7 @@ import '../../core/utils/app_logger.dart';
 import '../../data/datasources/nfc_local_datasources.dart';
 
 class AttendanceSuccessScreen extends StatefulWidget {
-  final StudentAttendance student;
+  final AttendanceResponse student;
 
   const AttendanceSuccessScreen({super.key, required this.student});
 
@@ -93,12 +94,12 @@ class _AttendanceSuccessScreenState extends State<AttendanceSuccessScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                      StudentAvatar(htno: widget.student.htno),
+                      StudentAvatar(htno: widget.student.studentData.htno),
 
                         const SizedBox(height: 16),
 
                         Text(
-                          widget.student.name,
+                          widget.student.studentData.name,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 22,
@@ -110,7 +111,7 @@ class _AttendanceSuccessScreenState extends State<AttendanceSuccessScreen> {
                         const SizedBox(height: 6),
 
                         Text(
-                          "ID: ${widget.student.htno}",
+                          "ID: ${widget.student.studentData.htno}",
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -138,7 +139,7 @@ class _AttendanceSuccessScreenState extends State<AttendanceSuccessScreen> {
                                   const SizedBox(width: 8),
                                   Flexible(
                                     child: Text(
-                                      widget.student.courseName,
+                                      widget.student.courseData.courseName,
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
                                         fontSize: 18,
@@ -170,7 +171,7 @@ class _AttendanceSuccessScreenState extends State<AttendanceSuccessScreen> {
                                     ),
                                     const SizedBox(width: 6),
                                     Text(
-                                      widget.student.status,
+                                      widget.student.studentData.status,
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.bold,
@@ -196,7 +197,7 @@ class _AttendanceSuccessScreenState extends State<AttendanceSuccessScreen> {
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    "Attendance Mode: ${widget.student.verificationMode}",
+                                    "Attendance Mode: ${widget.student.studentData.verificationMode}",
                                     style: const TextStyle(
                                       fontSize: 13,
                                       color: Colors.blueGrey,

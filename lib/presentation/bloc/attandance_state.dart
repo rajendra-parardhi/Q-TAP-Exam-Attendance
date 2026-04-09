@@ -1,3 +1,4 @@
+import 'package:qtap_attandance/domain/entities/AttendanceResponse.dart';
 import 'package:qtap_attandance/domain/entities/student.dart';
 
 abstract class AttendanceState {}
@@ -7,7 +8,7 @@ class AttendanceInitial extends AttendanceState {}
 class AttendanceLoading extends AttendanceState {}
 
 class AttendanceSuccess extends AttendanceState {
-  final StudentAttendance student;
+  final AttendanceResponse student;
 
   AttendanceSuccess(this.student);
 }
